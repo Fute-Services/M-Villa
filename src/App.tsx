@@ -1,7 +1,6 @@
 import { useReducer, useState } from 'react'
 import { Dialog } from './components/Dialog'
 import { EnquiryDialog } from './components/EnquiryDialog'
-import { IntroOverlay } from './components/IntroOverlay'
 import { SceneViewport } from './components/SceneViewport'
 import { SideMenu } from './components/SideMenu'
 import { usePersistentState } from './hooks/usePersistentState'
@@ -14,8 +13,6 @@ import { LocationView } from './views/LocationView'
 import { InventoryView } from './views/InventoryView'
 import { StreetView } from './views/StreetView'
 
-const isWideViewport = () => window.matchMedia('(min-width: 769px)').matches
-
 type DialogName = 'enquiry' | 'guide' | null
 
 export default function App() {
@@ -23,7 +20,6 @@ export default function App() {
   const [state, dispatch] = useReducer(tourReducer, initialTourState, (s) => ({
     ...s,
     timeOfDay: (savedTime === 'night' ? 'night' : 'day') as TimeOfDay,
-    menuOpen: isWideViewport(),
   }))
   const [dialog, setDialog] = useState<DialogName>(null)
   const [pan, setPan] = useState<Pan>(INITIAL_PAN)
@@ -34,12 +30,7 @@ export default function App() {
   const goto = (next: SceneId) => {
     setPan(INITIAL_PAN)
     if (next === scene) setNavTick((t) => t + 1) // choosing the scene you are already in resets it (e.g. back to the street aerial)
-    dispatch({
-      type: 'goto',
-      scene: next,
-      // Observed: the menu collapses after choosing Amenities. On narrow screens it always collapses (inferred).
-      menuOpen: next === 'amenities' || !isWideViewport() ? false : true,
-    })
+    dispatch({ type: 'goto', scene: next, menuOpen: false })
   }
 
   const setTime = (t: TimeOfDay) => {
@@ -52,33 +43,27 @@ export default function App() {
       <SceneViewport
         src={sceneBackground(scene, timeOfDay)}
         label={`Greenz by Danube, ${scene}`}
-        scene={scene === 'intro' ? 'home' : scene}
+        scene={scene}
         pan={pan}
         onPanChange={setPan}
       />
 
-      {scene === 'intro' ? (
-        <IntroOverlay onExplore={() => goto('home')} />
-      ) : (
-        <>
-          <SideMenu
-            scene={scene}
-            open={menuOpen}
-            onOpenChange={(open) => dispatch({ type: 'setMenuOpen', open })}
-            onNavigate={goto}
-            onToggleTimeOfDay={() => setTime(timeOfDay === 'day' ? 'night' : 'day')}
-            onGuide={() => setDialog('guide')}
-          />
-          {scene === 'home' && <HomeView timeOfDay={timeOfDay} onTimeOfDayChange={setTime} />}
-          {scene === 'location' && <LocationView onClose={() => goto('home')} />}
-          {scene === 'amenities' && <AmenitiesView />}
-          {scene === 'street-view' && <StreetView onBack={() => goto('home')} resetSignal={navTick} />}
-          {scene === 'inventory' && (
-            <InventoryView onOpenType={() => dispatch({ type: 'setMenuOpen', open: false })} resetSignal={navTick} />
-          )}
-          {scene === 'brochure' && <BrochureView onClose={() => goto('home')} />}
-        </>
+      <SideMenu
+        scene={scene}
+        open={menuOpen}
+        onOpenChange={(open) => dispatch({ type: 'setMenuOpen', open })}
+        onNavigate={goto}
+        onToggleTimeOfDay={() => setTime(timeOfDay === 'day' ? 'night' : 'day')}
+        onGuide={() => setDialog('guide')}
+      />
+      {scene === 'home' && <HomeView timeOfDay={timeOfDay} onTimeOfDayChange={setTime} />}
+      {scene === 'location' && <LocationView onClose={() => goto('home')} />}
+      {scene === 'amenities' && <AmenitiesView />}
+      {scene === 'street-view' && <StreetView onBack={() => goto('home')} resetSignal={navTick} />}
+      {scene === 'inventory' && (
+        <InventoryView onOpenType={() => dispatch({ type: 'setMenuOpen', open: false })} resetSignal={navTick} />
       )}
+      {scene === 'brochure' && <BrochureView onClose={() => goto('home')} />}
 
       {dialog === 'enquiry' && <EnquiryDialog onClose={() => setDialog(null)} />}
       {dialog === 'guide' && (

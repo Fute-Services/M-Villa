@@ -1,7 +1,6 @@
 import { FLAT_FILES } from './data/panoramas'
 
 export const SCENE_IDS = [
-  'intro',
   'home',
   'location',
   'amenities',
@@ -24,7 +23,7 @@ export type TourAction =
   | { type: 'setTimeOfDay'; timeOfDay: TimeOfDay }
   | { type: 'setMenuOpen'; open: boolean }
 
-export const initialTourState: TourState = { scene: 'intro', timeOfDay: 'day', menuOpen: true }
+export const initialTourState: TourState = { scene: 'home', timeOfDay: 'day', menuOpen: false }
 
 export function tourReducer(state: TourState, action: TourAction): TourState {
   switch (action.type) {

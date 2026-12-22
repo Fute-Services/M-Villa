@@ -5,9 +5,9 @@
   position: fixed;
   z-index: 22;
   top: var(--space-4);
-  left: var(--space-4);
+  left: var(--rail-space);
   bottom: var(--space-4);
-  right: calc(257px + 2 * var(--space-4) + var(--space-3)); /* leaves room for the side menu */
+  right: var(--rail-space);
   padding: var(--space-4);
   border-radius: var(--radius-modal);
   background: var(--color-panel-solid);
@@ -421,18 +421,7 @@
   }
 }
 
-/* Tablet and mobile: modal fills the screen; the side menu is a collapsed chip above it. */
-@media (max-width: 1024px) {
-  .location {
-    right: var(--space-4);
-  }
-
-  .location__close {
-    top: var(--space-4);
-    right: 220px;
-  }
-}
-
+/* Mobile: modal fills the screen; the side menu is a collapsed chip above it. */
 @media (max-width: 768px) {
   .location {
     top: 0;

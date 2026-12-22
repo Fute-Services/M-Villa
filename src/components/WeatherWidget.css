@@ -2,7 +2,7 @@
 .weather {
   position: fixed;
   top: var(--space-3);
-  left: var(--space-3);
+  left: var(--rail-space);
   z-index: 20;
   width: 200px;
   padding: 10px;

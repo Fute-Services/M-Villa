@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
@@ -17,37 +17,24 @@ vi.mock('./views/PanoramaViewer', () => ({
 
 beforeEach(() => {
   window.localStorage.clear()
-  window.matchMedia = ((query: string) => ({
-    matches: query.includes('min-width'),
-    media: query,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-  })) as unknown as typeof window.matchMedia
 })
 
-/** Opens the app, presses Explore and lets the landing fade out (0.8 s) so Home is showing. */
-function enterTour() {
-  vi.useFakeTimers()
-  render(<App />)
-  fireEvent.click(screen.getByRole('button', { name: /explore/i }))
-  act(() => {
-    vi.advanceTimersByTime(1000)
-  })
-  vi.useRealTimers()
-}
+/** Opens the app, which starts on Home. */
+const enterTour = () => render(<App />)
 
 const menu = (name: RegExp) => screen.getByRole('button', { name })
 
 describe('App tour', () => {
-  it('shows the landing first and enters Home directly after Explore', () => {
-    render(<App />)
-    expect(screen.getByRole('dialog', { name: /welcome/i })).toBeInTheDocument()
-    expect(screen.queryByRole('complementary', { name: 'Main menu' })).toBeNull()
-    cleanup()
+  it('opens straight on Home, with no landing video', () => {
     enterTour()
-    expect(screen.queryByRole('dialog', { name: /welcome/i })).toBeNull()
+    expect(document.querySelector('video')).toBeNull()
     expect(screen.getByRole('complementary', { name: 'Main menu' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Day View' })).toBeInTheDocument()
+  })
+
+  it('has a Back link to the Hiranandani Sands main interface', () => {
+    enterTour()
+    expect(screen.getByRole('link', { name: 'Back to Hiranandani Sands' })).toHaveAttribute('href', 'https://sands-glass-gallery.vercel.app')
   })
 
   it('switches between Day and Night view and remembers the choice', () => {
@@ -253,6 +240,8 @@ describe('App tour', () => {
 
   it('collapses the menu with Escape', () => {
     enterTour()
+    fireEvent.click(screen.getByRole('button', { name: 'Expand menu' }))
+    expect(screen.getByRole('button', { name: 'Collapse menu' })).toBeInTheDocument()
     fireEvent.keyDown(window, { key: 'Escape' })
     expect(screen.getByRole('button', { name: 'Expand menu' })).toBeInTheDocument()
   })

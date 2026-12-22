@@ -5,7 +5,7 @@ export interface MenuItem {
   id: string
   label: string
   icon: IconName
-  scene?: SceneId
+  scene: SceneId
 }
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -28,19 +28,8 @@ export const thumbSrc = (index: number) => `/brochure/thumbs/slide-${String(inde
 /** Master plan slide, used for the Location scene's Plot View. */
 export const PLOT_VIEW_SLIDE = 3
 
-export const CONTACT = {
-  phone: '+971 800 57 57',
-  website: 'danubeproperties.com',
-  email: 'info@danubeproperties.ae',
-  cities:
-    'Dubai | Abu Dhabi | Muscat | Riyadh | Bahrain | London | China | Mumbai | New Delhi | Gurugram | Kochi | Hyderabad',
-}
-
-export const SOCIALS = [
-  { id: 'facebook', label: 'Facebook', icon: 'facebook' as IconName },
-  { id: 'instagram', label: 'Instagram', icon: 'instagram' as IconName },
-  { id: 'linkedin', label: 'LinkedIn', icon: 'linkedin' as IconName },
-]
+/** Main interface of the Hiranandani Sands site, where the Back button leads. */
+export const SANDS_URL = 'https://sands-glass-gallery.vercel.app'
 
 export interface OptionItem {
   id: string

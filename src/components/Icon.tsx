@@ -21,6 +21,7 @@ const PATHS = {
   chevronUp: 'M6 15l6-6 6 6',
   chevronDown: 'M6 9l6 6 6-6',
   chevronLeft: 'M15 6l-6 6 6 6',
+  back: 'M9 14L4 9l5-5M4 9h10a5 5 0 010 10h-3',
   close: 'M6 6l12 12M18 6L6 18',
   play: 'M8 5l11 7-11 7V5z',
   phone: 'M6 3h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z',

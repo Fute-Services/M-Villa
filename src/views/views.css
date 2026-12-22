@@ -61,7 +61,7 @@
 /* Plan card: title with a back arrow, then the plan with a red dot per street point. */
 .minimap {
   position: fixed;
-  left: var(--space-4);
+  left: var(--rail-space);
   bottom: var(--space-4);
   z-index: 20;
   width: clamp(240px, 22vw, 360px);

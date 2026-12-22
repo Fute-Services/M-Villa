@@ -2,9 +2,9 @@
 .brochure {
   position: fixed;
   top: var(--space-4);
-  left: var(--space-4);
+  left: var(--rail-space);
   bottom: var(--space-4);
-  right: calc(257px + 2 * var(--space-4) + var(--space-3));
+  right: var(--rail-space);
   z-index: 22;
 }
 
@@ -229,22 +229,18 @@
   right: 20px;
 }
 
-@media (max-width: 1024px) {
-  .brochure {
-    right: var(--space-4);
-  }
-
-  .brochure__close {
-    right: 14px;
-  }
-}
-
 @media (max-width: 768px) {
   .brochure {
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
+  }
+
+  /* the logo chip sits in the top-right corner */
+  .brochure__close {
+    left: 14px;
+    right: auto;
   }
 
   .brochure__panel,

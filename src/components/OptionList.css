@@ -1,6 +1,6 @@
 .option-list {
   position: fixed;
-  left: var(--space-3);
+  left: var(--rail-space);
   bottom: var(--space-6);
   z-index: 20;
   display: flex;

@@ -31,6 +31,10 @@
   --space-6: 24px;
   --space-7: 32px;
 
+  /* Side rails (60px wide) and the room panels must leave for them */
+  --rail-inset: clamp(12px, 2vw, 40px);
+  --rail-space: calc(var(--rail-inset) + 60px + var(--space-4));
+
   /* Radii */
   --radius-panel: 16px; /* [M] */
   --radius-btn: 16px; /* [M] */
@@ -43,4 +47,10 @@
 
   /* Motion [U]: placeholder until the walkthrough video is reviewed */
   --blur-transition: 1500ms; /* Day/Night and scene dissolve, measured from the reference recording (about 1.5 s) */
+}
+
+@media (max-width: 768px) {
+  :root {
+    --rail-space: var(--space-4); /* the rails are hidden until opened */
+  }
 }

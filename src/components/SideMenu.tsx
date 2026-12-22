@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react'
-import { CONTACT, MENU_ITEMS, SOCIALS } from '../data/content'
-import { usePersistentState } from '../hooks/usePersistentState'
+import { useEffect } from 'react'
+import { MENU_ITEMS, SANDS_URL, type MenuItem } from '../data/content'
 import type { SceneId } from '../scenes'
-import { Icon } from './Icon'
+import { Icon, type IconName } from './Icon'
 import './SideMenu.css'
 
 interface Props {
   scene: SceneId
+  /** Only matters on narrow screens, where the rails are hidden until the logo chip opens them. */
   open: boolean
   onOpenChange: (open: boolean) => void
   onNavigate: (scene: SceneId) => void
@@ -14,12 +14,19 @@ interface Props {
   onGuide: () => void
 }
 
-function Logo() {
-  return <img className="logo" src="/brand/hiranandani-logo.webp" alt="Hiranandani Communities" draggable={false} />
+function RailButton({ icon, label, current, onClick }: { icon: IconName; label: string; current?: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className={`rail-button${current ? ' is-current' : ''}`} aria-current={current ? 'page' : undefined} onClick={onClick}>
+      <span className="rail-button__icon">
+        <Icon name={icon} size={20} />
+      </span>
+      <span>{label}</span>
+    </button>
+  )
 }
 
+/** Coral Reserve layout: navigation rail and Back on the left, tour tools on the right, logo in the corner. */
 export function SideMenu({ scene, open, onOpenChange, onNavigate, onToggleTimeOfDay, onGuide }: Props) {
-  // Escape collapses the menu (useful on mobile, where it overlays the scene).
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -29,35 +36,21 @@ export function SideMenu({ scene, open, onOpenChange, onNavigate, onToggleTimeOf
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onOpenChange])
 
-  // On close the body blurs and fades for a moment before the panel folds into the logo chip (as in the reference).
-  const [shownOpen, setShownOpen] = useState(open)
-  const [prevOpen, setPrevOpen] = useState(open)
-  if (prevOpen !== open) {
-    setPrevOpen(open)
-    if (open) setShownOpen(true)
-  }
-  useEffect(() => {
-    if (open || !shownOpen) return
-    const t = window.setTimeout(() => setShownOpen(false), 650)
-    return () => window.clearTimeout(t)
-  }, [open, shownOpen])
-  const leaving = !open && shownOpen
-
-  // The tour has no soundtrack; this switch mutes any video (the intro) and is remembered.
-  const [muted, setMuted] = usePersistentState<boolean>('greenz.muted', false)
-  useEffect(() => {
-    document.querySelectorAll('video').forEach((v) => (v.muted = muted))
-  }, [muted])
-
   const toggleFullscreen = () => {
     if (document.fullscreenElement) void document.exitFullscreen()
     else void document.documentElement.requestFullscreen?.()
   }
 
+  const navButton = (item: MenuItem) => (
+    <RailButton key={item.id} icon={item.icon} label={item.label} current={item.scene === scene} onClick={() => onNavigate(item.scene)} />
+  )
+  // The location and brochure panels fill the space between the rails, so the logo would stick out behind them.
+  const logoCovered = scene === 'location' || scene === 'brochure'
+
   return (
-    <aside className={`side-menu${shownOpen ? ' is-open' : ' is-collapsed'}`} aria-label="Main menu">
-      <header className="side-menu__header">
-        <Logo />
+    <aside className={`side-menu${open ? ' is-open' : ''}`} aria-label="Main menu">
+      <div className={`logo-chip${logoCovered ? ' is-covered' : ''}`}>
+        <img className="logo" src="/brand/hiranandani-logo.webp" alt="Hiranandani Communities" draggable={false} />
         <button
           type="button"
           className="side-menu__toggle"
@@ -67,75 +60,25 @@ export function SideMenu({ scene, open, onOpenChange, onNavigate, onToggleTimeOf
         >
           <Icon name={open ? 'chevronUp' : 'chevronDown'} size={22} />
         </button>
-      </header>
+      </div>
 
-      {shownOpen && (
-        <div className={`side-menu__body${leaving ? ' is-leaving' : ''}`} aria-hidden={leaving || undefined} inert={leaving || undefined}>
-          <nav className="side-menu__nav">
-            {MENU_ITEMS.map((item) => {
-              const current = item.scene === scene
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`menu-button${current ? ' is-current' : ''}`}
-                  aria-current={current ? 'page' : undefined}
-                  onClick={() => item.scene && onNavigate(item.scene)}
-                >
-                  <Icon name={item.icon} />
-                  <span>{item.label}</span>
-                </button>
-              )
-            })}
-          </nav>
+      <div className="rail rail--left">
+        <nav className="rail__group" aria-label="Tour">
+          {MENU_ITEMS.filter((item) => item.scene !== 'brochure').map(navButton)}
+        </nav>
+        <div className="rail__group">{MENU_ITEMS.filter((item) => item.scene === 'brochure').map(navButton)}</div>
+        <a className="rail__back" href={SANDS_URL} aria-label="Back to Hiranandani Sands" title="Back to Hiranandani Sands">
+          <Icon name="back" size={20} />
+        </a>
+      </div>
 
-          <section className="info-card" aria-label="Contact">
-            <div className="info-card__row">
-              <Icon name="phone" size={34} />
-              <address>
-                <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
-                <a href={`https://${CONTACT.website}`} target="_blank" rel="noreferrer">
-                  {CONTACT.website}
-                </a>
-                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-              </address>
-            </div>
-            <div className="info-card__row">
-              <Icon name="address" size={34} />
-              <p>{CONTACT.cities}</p>
-            </div>
-            <div className="side-menu__socials" aria-label="Social networks">
-              {SOCIALS.map((s) => (
-                <span key={s.id} className="round-button" role="img" aria-label={s.label}>
-                  <Icon name={s.icon} size={18} />
-                </span>
-              ))}
-            </div>
-          </section>
-
-          <div className="side-menu__controls" role="group" aria-label="Tour controls">
-            <button type="button" className="round-button round-button--lg" aria-label="Toggle day and night" title="Day / night" onClick={onToggleTimeOfDay}>
-              <Icon name="sun" size={26} />
-            </button>
-            <button type="button" className="round-button round-button--lg" aria-label="Guided session" title="Guided session" onClick={onGuide}>
-              <Icon name="guide" size={26} />
-            </button>
-            <button
-              type="button"
-              className="round-button round-button--lg"
-              aria-label={muted ? 'Sound off' : 'Sound on'}
-              aria-pressed={muted}
-              title={muted ? 'Sound off' : 'Sound on'}
-              onClick={() => setMuted((m) => !m)}
-            >
-              <Icon name="mute" size={26} />
-            </button>
-            <button type="button" className="round-button round-button--lg" aria-label="Toggle fullscreen" title="Fullscreen" onClick={toggleFullscreen}>
-              <Icon name="vr" size={26} />
-            </button>
-          </div>
+      <div className="rail rail--right">
+        <div className="rail__group" role="group" aria-label="Tour controls">
+          <RailButton icon="sun" label="Day / Night" onClick={onToggleTimeOfDay} />
+          <RailButton icon="guide" label="Guided session" onClick={onGuide} />
+          <RailButton icon="expand" label="Full Screen" onClick={toggleFullscreen} />
         </div>
-      )}
+      </div>
     </aside>
   )
 }

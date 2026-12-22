@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { initialTourState, sceneBackground, tourReducer } from './scenes'
 
 describe('tourReducer', () => {
-  it('starts on the landing (intro) scene in day mode with the menu open', () => {
-    expect(initialTourState).toEqual({ scene: 'intro', timeOfDay: 'day', menuOpen: true })
+  it('starts on Home in day mode with the menu closed', () => {
+    expect(initialTourState).toEqual({ scene: 'home', timeOfDay: 'day', menuOpen: false })
   })
 
   it('goes to a scene and keeps time of day and menu state', () => {
@@ -15,15 +15,15 @@ describe('tourReducer', () => {
   })
 
   it('can collapse the menu while navigating', () => {
-    const next = tourReducer(initialTourState, { type: 'goto', scene: 'amenities', menuOpen: false })
+    const next = tourReducer({ ...initialTourState, menuOpen: true }, { type: 'goto', scene: 'amenities', menuOpen: false })
     expect(next.menuOpen).toBe(false)
   })
 
   it('returns the same state object for no-op actions', () => {
     const s = initialTourState
-    expect(tourReducer(s, { type: 'goto', scene: 'intro' })).toBe(s)
+    expect(tourReducer(s, { type: 'goto', scene: 'home' })).toBe(s)
     expect(tourReducer(s, { type: 'setTimeOfDay', timeOfDay: 'day' })).toBe(s)
-    expect(tourReducer(s, { type: 'setMenuOpen', open: true })).toBe(s)
+    expect(tourReducer(s, { type: 'setMenuOpen', open: false })).toBe(s)
   })
 
   it('uses the master plan aerial (day or night) for overlay scenes', () => {

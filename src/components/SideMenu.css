@@ -110,12 +110,13 @@
 .logo-chip {
   position: fixed;
   top: var(--space-4);
-  right: var(--space-4);
+  left: var(--rail-space);
   z-index: 21;
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  height: var(--logo-height);
+  padding: 0 var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-panel);
   backdrop-filter: var(--blur-panel);
@@ -141,7 +142,7 @@
 }
 
 /* Short screens: smaller buttons so the whole rail fits. */
-@media (max-height: 680px) {
+@media (max-height: 760px) {
   .rail,
   .rail__group {
     gap: 4px;

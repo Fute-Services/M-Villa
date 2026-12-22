@@ -48,7 +48,7 @@
 /* Floor-plan card, top-left. Slides in from the left (blurred) when a type is first opened. */
 .plan-card {
   position: fixed;
-  top: var(--space-4);
+  top: var(--below-logo);
   left: var(--rail-space);
   z-index: 20;
   width: clamp(250px, 19.5vw, 300px);

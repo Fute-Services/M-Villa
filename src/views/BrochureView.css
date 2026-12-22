@@ -237,10 +237,8 @@
     bottom: 0;
   }
 
-  /* the logo chip sits in the top-right corner */
   .brochure__close {
-    left: 14px;
-    right: auto;
+    right: 14px;
   }
 
   .brochure__panel,

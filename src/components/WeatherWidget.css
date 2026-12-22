@@ -1,7 +1,7 @@
 /* Frosted bezel around a sky-blue card (proportions measured from the reference recording at a 1540px viewport). */
 .weather {
   position: fixed;
-  top: var(--below-logo);
+  top: var(--space-3);
   left: var(--rail-space);
   z-index: 20;
   width: 200px;

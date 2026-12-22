@@ -438,7 +438,7 @@
   }
 
   .location__header {
-    top: var(--below-logo);
+    top: 64px;
     left: var(--space-4);
     right: var(--space-4);
     gap: var(--space-3);
@@ -454,7 +454,7 @@
   }
 
   .location__zoom {
-    top: 140px;
+    top: 120px;
     right: var(--space-4);
   }
 
@@ -477,4 +477,9 @@
     width: min(260px, calc(100% - 2 * var(--space-4)));
   }
 
+  .location__close {
+    top: var(--space-4);
+    left: var(--space-4);
+    right: auto;
+  }
 }

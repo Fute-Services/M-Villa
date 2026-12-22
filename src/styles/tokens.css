@@ -35,10 +35,6 @@
   --rail-inset: clamp(12px, 2vw, 40px);
   --rail-space: calc(var(--rail-inset) + 60px + var(--space-4));
 
-  /* Logo in the top-left corner; cards on the left start below it */
-  --logo-height: 64px;
-  --below-logo: calc(var(--logo-height) + var(--space-4) + var(--space-3));
-
   /* Radii */
   --radius-panel: 16px; /* [M] */
   --radius-btn: 16px; /* [M] */

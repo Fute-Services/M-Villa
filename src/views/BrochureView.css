@@ -1,4 +1,4 @@
-/* The reference viewer: a dark rounded panel left of the menu, pages in a scrolling two-column list, toolbar below. */
+/* The reference viewer: a dark rounded panel between the rails with the page-turning book, toolbar below. */
 .brochure {
   position: fixed;
   top: var(--space-4);
@@ -42,48 +42,132 @@
   border-radius: 16px 16px 0 0;
 }
 
-.brochure__scroll {
-  height: 100%;
-  padding: 18px 8% 14px;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #444 transparent;
-}
-
-.brochure__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  width: calc(100% * var(--zoom));
-  margin: 0 auto;
-}
-
-.brochure__page img,
-.brochure__flip img {
-  display: block;
-  width: 100%;
-  height: auto;
-  user-select: none;
-}
-
-.brochure__page.is-cover {
-  grid-column: 1 / -1;
-  width: 50%;
-  margin: 0 auto;
-}
-
 .brochure__flip {
-  display: grid;
+  display: flex;
   height: 100%;
-  place-items: center;
+  overflow: hidden;
+  container-type: size;
+}
+
+.brochure__flip.is-zoomed {
   overflow: auto;
 }
 
-.brochure__flip img {
-  width: auto;
-  max-width: calc(100% * var(--zoom));
-  max-height: calc(100% * var(--zoom));
-  animation: layer-in 450ms ease both;
+/* An open book, two square pages wide. Closed covers slide to the middle. */
+.book {
+  position: relative;
+  flex: none;
+  width: calc(min(88cqw, 168cqh) * var(--zoom));
+  aspect-ratio: 2;
+  margin: auto;
+  transition: translate 900ms ease-in-out;
+}
+
+.book__pages {
+  position: absolute;
+  inset: 0;
+  perspective: 3600px;
+}
+
+.book.is-front {
+  translate: -25%;
+}
+
+.book.is-back {
+  translate: 25%;
+}
+
+.book__half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-color: #fff;
+}
+
+.book__half--left {
+  left: 0;
+}
+
+.book__half--right {
+  right: 0;
+}
+
+.book__half.is-missing {
+  visibility: hidden;
+}
+
+/* Shading towards the spine. */
+.book__half::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.28), transparent 9%);
+}
+
+.book__half--left::after {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.28), transparent 9%);
+}
+
+.book__leaf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  animation: page-turn 900ms ease-in-out both;
+}
+
+.book__leaf.is-backward {
+  animation-direction: reverse;
+}
+
+.book__face {
+  inset: 0;
+  width: 100%;
+  backface-visibility: hidden;
+}
+
+.book__face--back {
+  transform: rotateY(180deg);
+}
+
+@keyframes page-turn {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book {
+    transition: none;
+  }
+
+  /* Not "none": the leaf is removed when its animation ends. */
+  .book__leaf {
+    animation-duration: 1ms;
+  }
+}
+
+.book__turn {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.book__turn--left {
+  left: 0;
+}
+
+.book__turn--right {
+  right: 0;
 }
 
 /* Toolbar */
@@ -156,34 +240,6 @@
   outline: none;
 }
 
-.brochure__seg {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 9px;
-  background: var(--btn);
-}
-
-.brochure__seg button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  font: 500 12px var(--font-ui);
-  cursor: pointer;
-}
-
-.brochure__seg button[aria-pressed='true'] {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--gold);
-}
-
 .brochure__speed {
   height: 36px;
   padding: 0 10px;
@@ -200,16 +256,16 @@
   text-align: center;
 }
 
-/* Close: a grey circle sitting on the panel's top-right edge. */
+/* Close: inside the panel's top-right corner, clear of the pages. */
 .brochure__close {
   position: absolute;
-  top: 22px;
-  right: -26px;
+  top: 14px;
+  right: 14px;
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -227,10 +283,6 @@
   border-radius: 0;
 }
 
-.brochure__panel:fullscreen .brochure__close {
-  right: 20px;
-}
-
 @media (max-width: 768px) {
   .brochure {
     top: 0;
@@ -239,17 +291,14 @@
     bottom: 0;
   }
 
+  /* In line with the menu button beside the project name. */
   .brochure__close {
-    right: 14px;
+    top: 24px;
   }
 
   .brochure__panel,
   .brochure__stage {
     border-radius: 0;
-  }
-
-  .brochure__scroll {
-    padding: 56px 8px 8px;
   }
 
   .brochure__bar {

@@ -1,18 +1,17 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { BROCHURE_SLIDE_COUNT, slideSrc } from '../data/content'
 import { Icon } from '../components/Icon'
+import { BrochureBook } from './BrochureBook'
 import './BrochureView.css'
 
 interface Props {
   onClose: () => void
 }
 
-type Mode = 'scroll' | 'flip'
 type Speed = 'slow' | 'normal' | 'fast'
 
 const SPEED_MS: Record<Speed, number> = { slow: 5000, normal: 3000, fast: 1500 }
 const ZOOM_STEPS = [50, 75, 100, 125, 150, 200, 250, 300]
-const PAGES = Array.from({ length: BROCHURE_SLIDE_COUNT }, (_, i) => i + 1)
 
 /** Small stroke icons for the viewer toolbar (original paths). */
 function Glyph({ d, size = 16 }: { d: string; size?: number }) {
@@ -37,17 +36,14 @@ const G = {
   sun: 'M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',
   download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
   fullscreen: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
-  scroll: 'M4 6h16M4 12h16M4 18h16',
-  flip: 'M4 5h7v14H4zM13 5h7v14h-7z',
 }
 
 /**
- * Brochure viewer: a dark panel with the brochure pages in a scrolling two-column list, a toolbar to jump,
- * flip, autoplay, zoom, switch theme, save a page and go fullscreen.
+ * Brochure viewer: a dark panel with the brochure as a page-turning book, and a toolbar to jump,
+ * autoplay, zoom, switch theme, save a page and go fullscreen.
  */
 export function BrochureView({ onClose }: Props) {
   const [page, setPage] = useState(1)
-  const [mode, setMode] = useState<Mode>('scroll')
   const [zoom, setZoom] = useState(100)
   const [light, setLight] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -55,8 +51,6 @@ export function BrochureView({ onClose }: Props) {
   const [draft, setDraft] = useState('1')
   const [fullscreen, setFullscreen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const clampPage = (n: number) => Math.min(BROCHURE_SLIDE_COUNT, Math.max(1, n))
 
@@ -64,20 +58,7 @@ export function BrochureView({ onClose }: Props) {
     const target = clampPage(n)
     setPage(target)
     setDraft(String(target))
-    itemRefs.current[target - 1]?.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
   }, [])
-
-  // In scroll mode the current page follows what is at the top of the list.
-  const onScroll = () => {
-    const box = scrollRef.current
-    if (!box || mode !== 'scroll') return
-    const top = box.getBoundingClientRect().top
-    const index = itemRefs.current.findIndex((el) => el && el.getBoundingClientRect().bottom - top > 40)
-    if (index >= 0 && index + 1 !== page) {
-      setPage(index + 1)
-      setDraft(String(index + 1))
-    }
-  }
 
   // Autoplay steps through the pages and stops at the last one.
   useEffect(() => {
@@ -108,11 +89,6 @@ export function BrochureView({ onClose }: Props) {
     return () => document.removeEventListener('fullscreenchange', onChange)
   }, [])
 
-  const switchMode = (next: Mode) => {
-    setMode(next)
-    if (next === 'scroll') window.setTimeout(() => goTo(page), 0)
-  }
-
   const stepZoom = (dir: 1 | -1) => {
     const i = ZOOM_STEPS.indexOf(zoom)
     setZoom(ZOOM_STEPS[Math.min(ZOOM_STEPS.length - 1, Math.max(0, i + dir))])
@@ -133,27 +109,7 @@ export function BrochureView({ onClose }: Props) {
     <div className="brochure" role="dialog" aria-modal="true" aria-label="Brochure">
       <div className={`brochure__panel${light ? ' is-light' : ''}`} ref={panelRef} style={style}>
         <div className="brochure__stage">
-          {mode === 'scroll' ? (
-            <div className="brochure__scroll" ref={scrollRef} onScroll={onScroll} data-testid="brochure-scroll">
-              <div className="brochure__grid">
-                {PAGES.map((n) => (
-                  <div
-                    key={n}
-                    className={`brochure__page${n === 1 ? ' is-cover' : ''}`}
-                    ref={(el) => {
-                      itemRefs.current[n - 1] = el
-                    }}
-                  >
-                    <img src={slideSrc(n - 1)} alt={`Brochure page ${n} of ${BROCHURE_SLIDE_COUNT}`} loading={n < 6 ? 'eager' : 'lazy'} draggable={false} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="brochure__flip">
-              <img key={page} src={slideSrc(page - 1)} alt={`Brochure page ${page} of ${BROCHURE_SLIDE_COUNT}`} draggable={false} />
-            </div>
-          )}
+          <BrochureBook page={page} zoomed={zoom > 100} onTurn={goTo} />
         </div>
 
         <div className="brochure__bar" role="toolbar" aria-label="Brochure controls">
@@ -181,17 +137,6 @@ export function BrochureView({ onClose }: Props) {
             </button>
             <button type="button" className="bb" aria-label="Last page" disabled={page === BROCHURE_SLIDE_COUNT} onClick={() => goTo(BROCHURE_SLIDE_COUNT)}>
               <Glyph d={G.last} />
-            </button>
-          </div>
-
-          <div className="brochure__seg" role="group" aria-label="View mode">
-            <button type="button" aria-pressed={mode === 'scroll'} onClick={() => switchMode('scroll')}>
-              <Glyph d={G.scroll} size={14} />
-              Scroll
-            </button>
-            <button type="button" aria-pressed={mode === 'flip'} onClick={() => switchMode('flip')}>
-              <Glyph d={G.flip} size={14} />
-              Flip
             </button>
           </div>
 
@@ -241,7 +186,7 @@ export function BrochureView({ onClose }: Props) {
         </div>
 
         <button type="button" className="brochure__close" aria-label="Close brochure" onClick={onClose}>
-          <Icon name="close" size={24} />
+          <Icon name="close" size={20} />
         </button>
       </div>
     </div>

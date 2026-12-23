@@ -55,7 +55,14 @@ describe('App tour', () => {
     enterTour()
     fireEvent.click(menu(/^brochure$/i))
     const dialog = screen.getByRole('dialog', { name: 'Brochure' })
-    expect(within(dialog).getAllByRole('img').length).toBe(55)
+    expect(within(dialog).getByRole('img', { name: /page 1 of 55/i })).toBeInTheDocument()
+    // the book opens on its cover; clicking the right side turns the page, the left side turns it back
+    expect(within(dialog).queryByRole('button', { name: 'Turn page back' })).toBeNull()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Turn page forward' }))
+    expect(within(dialog).getByRole('img', { name: /page 2 of 55/i })).toBeInTheDocument()
+    expect(dialog.querySelector('.book__leaf')).toHaveClass('is-forward')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Turn page back' }))
+    expect(dialog.querySelector('.book__leaf')).toHaveClass('is-backward')
     expect(within(dialog).getByRole('textbox', { name: 'Page number' })).toHaveValue('1')
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Next page' }))
@@ -75,8 +82,7 @@ describe('App tour', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Light theme' }))
     expect(dialog.querySelector('.brochure__panel')).toHaveClass('is-light')
 
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Flip' }))
-    expect(within(dialog).getAllByRole('img')).toHaveLength(1)
+    expect(within(dialog).queryByRole('button', { name: 'Scroll' })).toBeNull()
     expect(within(dialog).getByRole('img', { name: /page 10 of 55/i })).toBeInTheDocument()
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Play autoplay' }))
@@ -92,15 +98,15 @@ describe('App tour', () => {
     fireEvent.click(menu(/^inventory$/i))
     const types = () => screen.getByRole('navigation', { name: 'Types' })
     expect(within(types()).getAllByRole('button').map((b) => b.textContent)).toEqual([
-      '3 BHK TOWNHOUSE',
-      '4 BHK TOWNHOUSE',
-      '4 BHK TOWNHOUSE PREMIUM',
-      '5 BHK SEMI-DETACHED VILLA',
-      '5 BHK TWIN VILLA',
+      '3 BHK Townhouse',
+      '4 BHK Townhouse',
+      '4 BHK Townhouse Premium',
+      '5 BHK Semi-Detached Villa',
+      '5 BHK Twin Villa',
       'Types',
     ])
 
-    fireEvent.click(within(types()).getByRole('button', { name: '3 BHK TOWNHOUSE' }))
+    fireEvent.click(within(types()).getByRole('button', { name: '3 BHK Townhouse' }))
     // the menu collapses, the plan card and the room tabs appear, and the list folds to just the Types button
     expect(screen.getByRole('button', { name: 'Expand menu' })).toBeInTheDocument()
     expect(screen.getByRole('complementary', { name: /3 BHK Townhouse with Maid's Room floor plan/i })).toHaveTextContent('UNIT AREA 2,400 SQ. FT.')
@@ -135,7 +141,7 @@ describe('App tour', () => {
 
     // switching type updates the card and the tabs
     fireEvent.click(within(types()).getByRole('button', { name: 'Types' }))
-    fireEvent.click(within(types()).getByRole('button', { name: '5 BHK TWIN VILLA' }))
+    fireEvent.click(within(types()).getByRole('button', { name: '5 BHK Twin Villa' }))
     expect(screen.getByRole('complementary', { name: /5 BHK Twin Villa floor plan/i })).toHaveTextContent('UNIT AREA 3,950 SQ. FT.')
     expect(document.querySelector('.plan-card__loader')).not.toBeNull() // the plan area is loading
     expect(within(screen.getByRole('navigation', { name: /twin villa rooms/i })).getAllByRole('button')).toHaveLength(11)

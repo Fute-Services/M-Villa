@@ -36,7 +36,7 @@ export const INVENTORY_PANO_ID = '69302417_4C9F_5744_41CD_7D862BDEBED8'
 const BASE_TYPES: Omit<UnitType, 'roomSpots'>[] = [
   {
     id: '3bhk',
-    label: '3 BHK TOWNHOUSE',
+    label: '3 BHK Townhouse',
     icon: 'bed',
     beds: '3 BHK',
     title: "Townhouse with Maid's Room",
@@ -46,7 +46,7 @@ const BASE_TYPES: Omit<UnitType, 'roomSpots'>[] = [
   },
   {
     id: '4bhk',
-    label: '4 BHK TOWNHOUSE',
+    label: '4 BHK Townhouse',
     icon: 'bed',
     beds: '4 BHK',
     title: "Townhouse with Maid's Room",
@@ -56,7 +56,7 @@ const BASE_TYPES: Omit<UnitType, 'roomSpots'>[] = [
   },
   {
     id: '4bhk-premium',
-    label: '4 BHK TOWNHOUSE PREMIUM',
+    label: '4 BHK Townhouse Premium',
     icon: 'bed',
     beds: '4 BHK',
     bedsSuffix: 'Premium',
@@ -67,7 +67,7 @@ const BASE_TYPES: Omit<UnitType, 'roomSpots'>[] = [
   },
   {
     id: '5bhk-semi',
-    label: '5 BHK SEMI-DETACHED VILLA',
+    label: '5 BHK Semi-Detached Villa',
     icon: 'bed',
     beds: '5 BHK',
     title: 'Semi-Detached Villa',
@@ -77,7 +77,7 @@ const BASE_TYPES: Omit<UnitType, 'roomSpots'>[] = [
   },
   {
     id: '5bhk-twin',
-    label: '5 BHK TWIN VILLA',
+    label: '5 BHK Twin Villa',
     icon: 'bed',
     beds: '5 BHK',
     bedsSuffix: 'TWIN VILLA',

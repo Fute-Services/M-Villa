@@ -12,21 +12,22 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'home', label: 'Home', icon: 'home', scene: 'home' },
   { id: 'location', label: 'Location', icon: 'pin', scene: 'location' },
   { id: 'amenities', label: 'Amenities', icon: 'lotus', scene: 'amenities' },
-  { id: 'street-view', label: 'Street View', icon: 'route', scene: 'street-view' },
-  { id: 'inventory', label: 'Inventory', icon: 'house', scene: 'inventory' },
-  { id: 'e-brochure', label: 'E-Brochure', icon: 'book', scene: 'brochure' },
+  { id: 'inventory', label: 'Inventory', icon: 'plot', scene: 'inventory' },
+  { id: 'brochure', label: 'Brochure', icon: 'book', scene: 'brochure' },
 ]
 
-export const BROCHURE_SLIDE_COUNT = 36
+/** Right-hand navigation. */
+export const INFO_ITEMS: MenuItem[] = [
+  { id: 'project-info', label: 'Project Info', icon: 'info', scene: 'project-info' },
+  { id: 'walkthrough', label: 'Walkthrough', icon: 'play', scene: 'walkthrough' },
+  { id: 'gallery', label: 'Gallery', icon: 'gallery', scene: 'gallery' },
+  { id: '360', label: '360° View', icon: 'vr', scene: '360' },
+]
 
-/** E-Brochure slides (public/brochure/slide-00.webp ... slide-35.webp, 1600x900). */
+export const BROCHURE_SLIDE_COUNT = 55
+
+/** Pages of the Hiranandani Sands brochure PDF (public/brochure/slide-00.webp ... slide-54.webp, 1200px high). */
 export const slideSrc = (index: number) => `/brochure/slide-${String(index).padStart(2, '0')}.webp`
-
-/** 240x135 thumbnails generated from the slides (public/brochure/thumbs). */
-export const thumbSrc = (index: number) => `/brochure/thumbs/slide-${String(index).padStart(2, '0')}.webp`
-
-/** Master plan slide, used for the Location scene's Plot View. */
-export const PLOT_VIEW_SLIDE = 3
 
 /** Main interface of the Hiranandani Sands site, where the Back button leads. */
 export const SANDS_URL = 'https://sands-glass-gallery.vercel.app'
@@ -35,16 +36,14 @@ export interface OptionItem {
   id: string
   label: string
   icon: IconName
-  /** Index of the E-Brochure slide shown for this item (matched by title; the live site's own mapping is unobserved). */
-  slide: number
 }
 
 export const AMENITY_HUBS: OptionItem[] = [
-  { id: 'wellness', label: 'Wellness Hub', icon: 'wellness', slide: 14 },
-  { id: 'sanctuary', label: 'Greenz Sanctuary', icon: 'tree', slide: 10 },
-  { id: 'beach', label: 'Beach Hub', icon: 'umbrella', slide: 11 },
-  { id: 'sport', label: 'Sport Hub', icon: 'sport', slide: 13 },
-  { id: 'family', label: 'Family Hub', icon: 'family', slide: 12 },
+  { id: 'wellness', label: 'Wellness Hub', icon: 'wellness' },
+  { id: 'sanctuary', label: 'Green Sanctuary', icon: 'tree' },
+  { id: 'beach', label: 'Beach Hub', icon: 'umbrella' },
+  { id: 'sport', label: 'Sports Hub', icon: 'sport' },
+  { id: 'family', label: 'Family Hub', icon: 'family' },
 ]
 
 

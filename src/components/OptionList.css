@@ -57,7 +57,7 @@
   }
 }
 
-/* Inventory: the stack sits about 87px above the bottom edge (above the room tabs), with equal-width small pills. */
+/* Inventory: equal-width small pills. On wide screens they are a panel on the right, like the Coral Reserve plot table. */
 .option-list--inventory {
   bottom: 87px;
   gap: 7px;
@@ -100,4 +100,19 @@
 
 .option-list--inventory .option-list__expander span {
   flex: none;
+}
+
+@media (min-width: 769px) {
+  .option-list--inventory {
+    top: 50%;
+    right: var(--rail-space);
+    bottom: auto;
+    left: auto;
+    padding: var(--space-3);
+    border-radius: var(--radius-panel);
+    background: rgba(20, 22, 18, 0.72);
+    backdrop-filter: var(--blur-panel);
+    -webkit-backdrop-filter: var(--blur-panel);
+    transform: translateY(-50%);
+  }
 }

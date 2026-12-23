@@ -56,19 +56,19 @@ describe('AmenitiesView', () => {
 
     const panel = screen.getByRole('complementary', { name: /beach hub views/i })
     const captions = within(panel).getAllByRole('button').filter((b) => b.getAttribute('aria-current') !== null)
-    expect(captions.map((b) => b.getAttribute('aria-label'))).toEqual(['Beach Lagoon', 'Sunken Seating', 'Kids Pool'])
+    expect(captions.map((b) => b.getAttribute('aria-label'))).toEqual(['Beach Lagoon', 'Sunken Seating', "Kids' Pool"])
     expect(within(panel).getByRole('button', { name: 'Beach Lagoon' })).toHaveAttribute('aria-current', 'true')
 
     // The Hubs list is collapsed to the open hub until the expander is used.
     const hubs = screen.getByRole('navigation', { name: 'Hubs' })
-    expect(within(hubs).queryByRole('button', { name: 'Sport Hub' })).toBeNull()
+    expect(within(hubs).queryByRole('button', { name: 'Sports Hub' })).toBeNull()
     expect(within(hubs).getByRole('button', { name: 'Beach Hub' })).toBeInTheDocument()
     fireEvent.click(within(hubs).getByRole('button', { name: 'Hubs' }))
-    expect(within(hubs).getByRole('button', { name: 'Sport Hub' })).toBeInTheDocument()
+    expect(within(hubs).getByRole('button', { name: 'Sports Hub' })).toBeInTheDocument()
 
-    fireEvent.click(within(hubs).getByRole('button', { name: 'Sport Hub' }))
-    expect(screen.getByRole('region', { name: /sport hub 360° views/i })).toBeInTheDocument()
-    const sport = screen.getByRole('complementary', { name: /sport hub views/i })
+    fireEvent.click(within(hubs).getByRole('button', { name: 'Sports Hub' }))
+    expect(screen.getByRole('region', { name: /sports hub 360° views/i })).toBeInTheDocument()
+    const sport = screen.getByRole('complementary', { name: /sports hub views/i })
     expect(within(sport).getByRole('button', { name: 'Padel' })).toBeInTheDocument()
   })
 
@@ -77,15 +77,15 @@ describe('AmenitiesView', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Family Hub' }))
     const panel = screen.getByRole('complementary', { name: /family hub views/i })
     const labels = within(panel).getAllByRole('button').filter((b) => b.getAttribute('aria-current') !== null).map((b) => b.getAttribute('aria-label'))
-    expect(labels).toEqual(['Clubhouse GF', 'Clubhouse FF', 'Daycare', 'Walk Zone', 'Greenz Sanctuary', 'Jogging Track 1', 'Jogging Track 2'])
+    expect(labels).toEqual(['Clubhouse GF', 'Clubhouse FF', 'Daycare', 'Walk Zone', 'Green Sanctuary', 'Jogging Track 1', 'Jogging Track 2'])
   })
 
   it('switches the active view from the panel and can collapse the panel', () => {
     render(<AmenitiesView />)
     fireEvent.click(screen.getByRole('button', { name: 'Wellness Hub' }))
     const panel = screen.getByRole('complementary', { name: /wellness hub views/i })
-    fireEvent.click(within(panel).getByRole('button', { name: 'SPA' }))
-    expect(within(panel).getByRole('button', { name: 'SPA' })).toHaveAttribute('aria-current', 'true')
+    fireEvent.click(within(panel).getByRole('button', { name: 'Spa' }))
+    expect(within(panel).getByRole('button', { name: 'Spa' })).toHaveAttribute('aria-current', 'true')
     expect(within(panel).getByRole('button', { name: 'Gym' })).toHaveAttribute('aria-current', 'false')
 
     fireEvent.click(within(panel).getByRole('button', { name: /hide views/i }))
@@ -107,9 +107,9 @@ describe('AmenitiesView', () => {
 
   it('returns to the aerial when the open hub is chosen again', () => {
     render(<AmenitiesView />)
-    fireEvent.click(screen.getByRole('button', { name: 'Sport Hub' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sports Hub' }))
     const hubs = screen.getByRole('navigation', { name: 'Hubs' })
-    fireEvent.click(within(hubs).getByRole('button', { name: 'Sport Hub' }))
+    fireEvent.click(within(hubs).getByRole('button', { name: 'Sports Hub' }))
     expect(screen.queryByRole('region', { name: /360° views/i })).toBeNull()
     expect(within(screen.getByRole('navigation', { name: 'Hubs' })).getByRole('button', { name: 'Family Hub' })).toBeInTheDocument()
   })

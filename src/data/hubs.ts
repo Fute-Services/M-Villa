@@ -31,7 +31,7 @@ export const HUB_DETAILS: HubDetail[] = [
     icon: 'wellness',
     items: [
       { id: 'gym', label: 'Gym', panoId: '0D597AD8_4C97_B0CC_41C6_A15131A87A46' },
-      { id: 'spa', label: 'SPA', panoId: '0EED7F5D_4CAF_B1C4_41C5_F35DF6C8AB6B' },
+      { id: 'spa', label: 'Spa', panoId: '0EED7F5D_4CAF_B1C4_41C5_F35DF6C8AB6B' },
     ],
   },
   {
@@ -39,7 +39,7 @@ export const HUB_DETAILS: HubDetail[] = [
     title: 'Green Sanctuary',
     icon: 'tree',
     items: [
-      { id: 'greenz-sanctuary', label: 'Greenz Sanctuary', panoId: GREENZ_SANCTUARY },
+      { id: 'greenz-sanctuary', label: 'Green Sanctuary', panoId: GREENZ_SANCTUARY },
       { id: 'hammock-bay-2', label: 'Hammock Bay 2', panoId: '97C670DB_B606_0C78_41D8_D76AF7F3E3E9' },
       { id: 'hammock-bay-1', label: 'Hammock Bay 1', panoId: '97ED1E35_B606_37C8_41E0_D75007567131' },
       { id: 'garden', label: 'Garden', panoId: '97C73A71_B602_1C48_41E1_0752650A4A54' },
@@ -52,12 +52,12 @@ export const HUB_DETAILS: HubDetail[] = [
     items: [
       { id: 'beach-lagoon', label: 'Beach Lagoon', panoId: '97CB1572_B606_1448_41B3_22A12DE78B9F' },
       { id: 'sunken-seating', label: 'Sunken Seating', panoId: '97C44F78_B606_3438_41CE_8654DD86EC46' },
-      { id: 'kids-pool', label: 'Kids Pool', panoId: '97F939FC_B606_3C38_41E5_EDEC80FE030E' },
+      { id: 'kids-pool', label: "Kids' Pool", panoId: '97F939FC_B606_3C38_41E5_EDEC80FE030E' },
     ],
   },
   {
     id: 'sport',
-    title: 'Sport Hub',
+    title: 'Sports Hub',
     icon: 'sport',
     items: [
       { id: 'soccer', label: 'Soccer', panoId: '0E94FEA7_4CAE_D344_41B2_4D112FC7C4AD' },
@@ -74,7 +74,7 @@ export const HUB_DETAILS: HubDetail[] = [
       { id: 'clubhouse-ff', label: 'Clubhouse FF', panoId: 'F3BA7093_DB66_9947_41D3_273A2040452D' },
       { id: 'daycare', label: 'Daycare', panoId: 'E9961532_CBFC_99DE_41E7_6CC564505BDA' },
       { id: 'walk-zone', label: 'Walk Zone', panoId: '97F96702_B606_75C8_41C3_620274C82AF0' },
-      { id: 'family-greenz-sanctuary', label: 'Greenz Sanctuary', panoId: GREENZ_SANCTUARY },
+      { id: 'family-greenz-sanctuary', label: 'Green Sanctuary', panoId: GREENZ_SANCTUARY },
       { id: 'jogging-track-1', label: 'Jogging Track 1', panoId: '97DB7892_B606_1CC8_41DC_4C32FC9CD6A4' },
       { id: 'jogging-track-2', label: 'Jogging Track 2', panoId: '97FD9E5B_B606_1478_41E0_A1A1F0FAB903' },
     ],

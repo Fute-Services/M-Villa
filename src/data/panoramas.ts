@@ -45,10 +45,6 @@ const flatBySlugPrefix = (prefix: string) => FLAT_PANOS.find((p) => p.slug.start
 export const getCube = (id: string) => cubeById.get(id)
 export const nodeFor = (id: string): TourNode => graph[id] ?? { camera: null, links: [] }
 
-/** The aerial used by the Street View scene (a copy of the master plan with a hotspot per street point). */
-export const AERIAL_ID = '85057B3E_98FF_9E1E_41DB_33935AA7F3BE'
-export const aerialPano = () => FLAT_PANOS.find((p) => p.id === AERIAL_ID)
-
 /** File of the flat panorama whose slug starts with `prefix`, if it has been downloaded. */
 export const flatFile = (prefix: string) => flatBySlugPrefix(prefix)?.file
 
@@ -73,22 +69,6 @@ export function projectToImage(yawDeg: number, pitchDeg: number, crop: FlatPano[
   const v = (1 - y) / 2
   return { x: (u - crop[0]) / (crop[2] - crop[0]), y: (v - crop[1]) / (crop[3] - crop[1]) }
 }
-
-export interface StreetPoint {
-  id: string
-  label: string
-  /** Order in which the point appears in the tour. */
-  order: number
-  yaw: number
-  pitch: number
-  available: boolean
-}
-
-/** Street points reachable from the aerial, with their hotspot directions. */
-export const STREET_POINTS: StreetPoint[] = nodeFor(AERIAL_ID).links.flatMap((l, order) => {
-  const pano = getCube(l.target)
-  return pano ? [{ id: pano.id, label: pano.label, order, yaw: l.yaw, pitch: l.pitch, available: pano.available }] : []
-})
 
 /** The "Drone Shot" 360° panorama shown by the Location scene's Plot View. */
 export const DRONE_SHOT_ID = '91DB5439_B61E_1438_41E3_C2E2B12F5C99'

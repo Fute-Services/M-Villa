@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
-import { MENU_ITEMS, SANDS_URL, type MenuItem } from '../data/content'
+import { INFO_ITEMS, MENU_ITEMS, SANDS_URL, type MenuItem } from '../data/content'
 import type { SceneId } from '../scenes'
 import { Icon, type IconName } from './Icon'
 import './SideMenu.css'
+
+const LIGHT_SCENES: SceneId[] = ['location', 'project-info', 'walkthrough']
 
 interface Props {
   scene: SceneId
@@ -10,23 +12,21 @@ interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
   onNavigate: (scene: SceneId) => void
-  onToggleTimeOfDay: () => void
-  onGuide: () => void
 }
 
 function RailButton({ icon, label, current, onClick }: { icon: IconName; label: string; current?: boolean; onClick: () => void }) {
   return (
     <button type="button" className={`rail-button${current ? ' is-current' : ''}`} aria-current={current ? 'page' : undefined} onClick={onClick}>
       <span className="rail-button__icon">
-        <Icon name={icon} size={20} />
+        <Icon name={icon} size={20} outline />
       </span>
       <span>{label}</span>
     </button>
   )
 }
 
-/** Coral Reserve layout: navigation rail and Back on the left, tour tools on the right, logo in the corner. */
-export function SideMenu({ scene, open, onOpenChange, onNavigate, onToggleTimeOfDay, onGuide }: Props) {
+/** Hiranandani Sands look: navigation rail on the left, project pages on the right, project name in the top-left corner. */
+export function SideMenu({ scene, open, onOpenChange, onNavigate }: Props) {
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -36,21 +36,19 @@ export function SideMenu({ scene, open, onOpenChange, onNavigate, onToggleTimeOf
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onOpenChange])
 
-  const toggleFullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen()
-    else void document.documentElement.requestFullscreen?.()
-  }
-
   const navButton = (item: MenuItem) => (
     <RailButton key={item.id} icon={item.icon} label={item.label} current={item.scene === scene} onClick={() => onNavigate(item.scene)} />
   )
-  // The location and brochure panels fill the space between the rails, so the logo would stick out behind them.
-  const logoCovered = scene === 'location' || scene === 'brochure'
+  // The brochure fills the space between the rails, so the name would stick out behind it; some pages are light.
+  const nameState = scene === 'brochure' ? ' is-covered' : LIGHT_SCENES.includes(scene) ? ' is-on-light' : ''
 
   return (
     <aside className={`side-menu${open ? ' is-open' : ''}`} aria-label="Main menu">
-      <div className={`logo-chip${logoCovered ? ' is-covered' : ''}`}>
-        <img className="logo" src="/brand/hiranandani-logo.webp" alt="Hiranandani Communities" draggable={false} />
+      <div className={`logo-chip${nameState}`}>
+        <p className="project-name">
+          Hiranandani Villa
+          <small>Alibaug</small>
+        </p>
         <button
           type="button"
           className="side-menu__toggle"
@@ -58,26 +56,28 @@ export function SideMenu({ scene, open, onOpenChange, onNavigate, onToggleTimeOf
           aria-expanded={open}
           onClick={() => onOpenChange(!open)}
         >
-          <Icon name={open ? 'chevronUp' : 'chevronDown'} size={22} />
+          <Icon name={open ? 'chevronUp' : 'chevronDown'} size={22} outline />
         </button>
       </div>
 
+      {/* The brochure has its own close button in this corner. */}
+      {scene !== 'brochure' && (
+        <a className="main-page-link" href={SANDS_URL} aria-label="Back to Interface">
+          <Icon name="back" size={18} />
+          <span>Back to Interface</span>
+        </a>
+      )}
+
       <div className="rail rail--left">
         <nav className="rail__group" aria-label="Tour">
-          {MENU_ITEMS.filter((item) => item.scene !== 'brochure').map(navButton)}
+          {MENU_ITEMS.map(navButton)}
         </nav>
-        <div className="rail__group">{MENU_ITEMS.filter((item) => item.scene === 'brochure').map(navButton)}</div>
-        <a className="rail__back" href={SANDS_URL} aria-label="Back to Hiranandani Sands" title="Back to Hiranandani Sands">
-          <Icon name="back" size={20} />
-        </a>
       </div>
 
       <div className="rail rail--right">
-        <div className="rail__group" role="group" aria-label="Tour controls">
-          <RailButton icon="sun" label="Day / Night" onClick={onToggleTimeOfDay} />
-          <RailButton icon="guide" label="Guided session" onClick={onGuide} />
-          <RailButton icon="expand" label="Full Screen" onClick={toggleFullscreen} />
-        </div>
+        <nav className="rail__group" aria-label="Project">
+          {INFO_ITEMS.map(navButton)}
+        </nav>
       </div>
     </aside>
   )

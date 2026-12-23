@@ -132,7 +132,7 @@ export function InventoryView({ onOpenType, resetSignal = 0 }: Props) {
       <OptionList
         key={`types-${type?.id ?? 'exterior'}`}
         title="Types"
-        items={UNIT_TYPES.map((t) => ({ id: t.id, label: t.label, icon: t.icon, slide: 0 }))}
+        items={UNIT_TYPES.map((t) => ({ id: t.id, label: t.label, icon: t.icon }))}
         selectedId={typeId}
         onSelect={choose}
         compact

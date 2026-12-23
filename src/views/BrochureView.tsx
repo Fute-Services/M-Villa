@@ -42,9 +42,8 @@ const G = {
 }
 
 /**
- * E-Brochure viewer: a dark panel with the brochure pages in a scrolling two-column list, a toolbar to jump,
- * flip, autoplay, zoom, switch theme, save a page and go fullscreen. The reference shows a 28-page PDF; this one
- * shows the 36 brochure images available in the project.
+ * Brochure viewer: a dark panel with the brochure pages in a scrolling two-column list, a toolbar to jump,
+ * flip, autoplay, zoom, switch theme, save a page and go fullscreen.
  */
 export function BrochureView({ onClose }: Props) {
   const [page, setPage] = useState(1)
@@ -131,7 +130,7 @@ export function BrochureView({ onClose }: Props) {
   const style = { '--zoom': zoom / 100 } as CSSProperties
 
   return (
-    <div className="brochure" role="dialog" aria-modal="true" aria-label="E-Brochure">
+    <div className="brochure" role="dialog" aria-modal="true" aria-label="Brochure">
       <div className={`brochure__panel${light ? ' is-light' : ''}`} ref={panelRef} style={style}>
         <div className="brochure__stage">
           {mode === 'scroll' ? (
@@ -232,7 +231,7 @@ export function BrochureView({ onClose }: Props) {
             <button type="button" className="bb" aria-label={light ? 'Dark theme' : 'Light theme'} onClick={() => setLight((l) => !l)}>
               <Glyph d={light ? G.moon : G.sun} />
             </button>
-            <a className="bb" aria-label="Download this page" href={slideSrc(page - 1)} download={`greenz-brochure-page-${page}.webp`}>
+            <a className="bb" aria-label="Download this page" href={slideSrc(page - 1)} download={`hiranandani-sands-brochure-page-${page}.webp`}>
               <Glyph d={G.download} />
             </a>
             <button type="button" className="bb" aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={toggleFullscreen}>

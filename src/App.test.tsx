@@ -2,17 +2,9 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
-vi.mock('./views/MapboxMap', () => ({
-  default: () => <div data-testid="map" />,
-}))
-
 // three.js needs WebGL, which jsdom lacks; the viewer itself is exercised in the browser.
 vi.mock('./views/PanoramaViewer', () => ({
-  default: ({ panoId, onNavigate }: { panoId: string; onNavigate?: (id: string) => void }) => (
-    <div role="region" aria-label={`viewer ${panoId}`}>
-      <button onClick={() => onNavigate?.('9625914D_B602_0C58_41C1_84E18864549F')}>chevron to Pano Street 14</button>
-    </div>
-  ),
+  default: ({ panoId }: { panoId: string }) => <div role="region" aria-label={`viewer ${panoId}`} />,
 }))
 
 beforeEach(() => {
@@ -34,7 +26,7 @@ describe('App tour', () => {
 
   it('has a Back link to the Hiranandani Sands main interface', () => {
     enterTour()
-    expect(screen.getByRole('link', { name: 'Back to Hiranandani Sands' })).toHaveAttribute('href', 'https://sands-glass-gallery.vercel.app')
+    expect(screen.getByRole('link', { name: 'Back to Interface' })).toHaveAttribute('href', 'https://sands-glass-gallery.vercel.app')
   })
 
   it('switches between Day and Night view and remembers the choice', () => {
@@ -44,27 +36,11 @@ describe('App tour', () => {
     expect(window.localStorage.getItem('greenz.timeOfDay')).toBe('"night"')
   })
 
-  it('opens Location, filters the legend, and closes back to Home', () => {
+  it('shows the map video on Location, and has no Street View', () => {
     enterTour()
     fireEvent.click(menu(/^location$/i))
-    expect(screen.getByRole('dialog', { name: /distances/i })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Airport/ }))
-    expect(screen.getByRole('button', { name: /Airport/ })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: /Landmark/ })).toHaveAttribute('aria-pressed', 'false')
-    fireEvent.click(screen.getByRole('button', { name: 'Show all' }))
-    expect(screen.getByRole('button', { name: /Airport/ })).toHaveAttribute('aria-pressed', 'false')
-    fireEvent.click(screen.getByRole('button', { name: 'Close map' }))
-    expect(screen.queryByRole('dialog')).toBeNull()
-  })
-
-  it('says so when the 360° drone view is not in the project and shows the master plan instead', () => {
-    enterTour()
-    fireEvent.click(menu(/^location$/i))
-    fireEvent.click(screen.getByRole('button', { name: /plot view/i }))
-    expect(screen.getByRole('status')).toHaveTextContent(/360° drone view is not in this project yet/)
-    expect(screen.getByRole('img', { name: /master plan/i })).toBeInTheDocument()
-    fireEvent.click(within(screen.getByRole('group', { name: 'View' })).getByRole('button', { name: /location/i }))
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(within(screen.getByRole('region', { name: 'Location' })).getByLabelText(/location map/i)).toHaveAttribute('src', '/location/map.mp4')
+    expect(screen.queryByRole('button', { name: /street view/i })).toBeNull()
   })
 
   it('collapses the menu after choosing Amenities and selects a hub', () => {
@@ -75,17 +51,17 @@ describe('App tour', () => {
     expect(screen.getByRole('button', { name: 'Wellness Hub' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('opens the E-Brochure viewer: pages, page jump, zoom, flip, theme, autoplay and close', () => {
+  it('opens the Brochure viewer: pages, page jump, zoom, flip, theme, autoplay and close', () => {
     enterTour()
-    fireEvent.click(menu(/e-brochure/i))
-    const dialog = screen.getByRole('dialog', { name: 'E-Brochure' })
-    expect(within(dialog).getAllByRole('img').length).toBe(36)
+    fireEvent.click(menu(/^brochure$/i))
+    const dialog = screen.getByRole('dialog', { name: 'Brochure' })
+    expect(within(dialog).getAllByRole('img').length).toBe(55)
     expect(within(dialog).getByRole('textbox', { name: 'Page number' })).toHaveValue('1')
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Next page' }))
     expect(within(dialog).getByRole('textbox', { name: 'Page number' })).toHaveValue('2')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Last page' }))
-    expect(within(dialog).getByRole('textbox', { name: 'Page number' })).toHaveValue('36')
+    expect(within(dialog).getByRole('textbox', { name: 'Page number' })).toHaveValue('55')
     fireEvent.change(within(dialog).getByRole('textbox', { name: 'Page number' }), { target: { value: '10' } })
     fireEvent.keyDown(within(dialog).getByRole('textbox', { name: 'Page number' }), { key: 'Enter' })
     expect(within(dialog).getByRole('button', { name: 'Previous page' })).toBeEnabled()
@@ -101,7 +77,7 @@ describe('App tour', () => {
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Flip' }))
     expect(within(dialog).getAllByRole('img')).toHaveLength(1)
-    expect(within(dialog).getByRole('img', { name: /page 10 of 36/i })).toBeInTheDocument()
+    expect(within(dialog).getByRole('img', { name: /page 10 of 55/i })).toBeInTheDocument()
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Play autoplay' }))
     expect(within(dialog).getByRole('button', { name: 'Pause autoplay' })).toHaveAttribute('aria-pressed', 'true')
@@ -109,43 +85,6 @@ describe('App tour', () => {
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close brochure' }))
     expect(screen.queryByRole('dialog')).toBeNull()
-  })
-
-  it('opens a street point from the aerial, shows its name on the plan card, follows a chevron and goes back', async () => {
-    enterTour()
-    fireEvent.click(menu(/street view$/i))
-    const card = screen.getByRole('complementary', { name: /street view plan/i })
-    expect(within(card).getByRole('heading', { name: 'Street View' })).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: /^Street view: / }).length).toBeGreaterThanOrEqual(20)
-
-    fireEvent.click(screen.getByRole('button', { name: 'Street view: Gate 02' }))
-    expect(await screen.findByRole('region', { name: /viewer FDF4378F/ })).toBeInTheDocument()
-    expect(within(card).getByRole('heading', { name: 'Gate 02' })).toBeInTheDocument()
-    expect(screen.queryAllByRole('button', { name: /^Street view: / })).toHaveLength(0)
-
-    fireEvent.click(screen.getByRole('button', { name: /chevron to Pano Street 14/ }))
-    expect(within(card).getByRole('heading', { name: 'Pano Street 14' })).toBeInTheDocument()
-
-    fireEvent.click(within(card).getByRole('button', { name: 'Back to the aerial' }))
-    expect(within(card).getByRole('heading', { name: 'Street View' })).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: /^Street view: / }).length).toBeGreaterThanOrEqual(20)
-    fireEvent.click(within(card).getByRole('button', { name: 'Back to home' }))
-    expect(screen.getByRole('button', { name: 'Day View' })).toBeInTheDocument()
-  })
-
-  it('goes back to the street aerial from inside a point when the menu button is pressed again, and plan dots jump between points', async () => {
-    enterTour()
-    fireEvent.click(menu(/street view$/i))
-    fireEvent.click(screen.getByRole('button', { name: 'Street view: Gate 01' }))
-    const card = screen.getByRole('complementary', { name: /street view plan/i })
-    expect(within(card).getByRole('heading', { name: 'Gate 01' })).toBeInTheDocument()
-
-    fireEvent.click(within(card).getByRole('button', { name: 'Go to Mosque' }))
-    expect(within(card).getByRole('heading', { name: 'Mosque' })).toBeInTheDocument()
-
-    fireEvent.click(menu(/street view$/i))
-    expect(within(card).getByRole('heading', { name: 'Street View' })).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: /^Street view: / }).length).toBeGreaterThanOrEqual(20)
   })
 
   it('opens a unit type: plan card, room tabs, Types list, fullscreen plan, and returns to the exterior', async () => {
@@ -164,8 +103,8 @@ describe('App tour', () => {
     fireEvent.click(within(types()).getByRole('button', { name: '3 BHK TOWNHOUSE' }))
     // the menu collapses, the plan card and the room tabs appear, and the list folds to just the Types button
     expect(screen.getByRole('button', { name: 'Expand menu' })).toBeInTheDocument()
-    expect(screen.getByRole('complementary', { name: /3 BHK Townhouse with Maid floor plan/i })).toHaveTextContent('UNIT AREA 2,400 SQ.FT')
-    const rooms = screen.getByRole('navigation', { name: /townhouse with maid rooms/i })
+    expect(screen.getByRole('complementary', { name: /3 BHK Townhouse with Maid's Room floor plan/i })).toHaveTextContent('UNIT AREA 2,400 SQ. FT.')
+    const rooms = screen.getByRole('navigation', { name: /townhouse with maid's room rooms/i })
     expect(within(rooms).getAllByRole('button').map((b) => b.textContent)).toEqual(['Living & Dining', 'Kitchen', 'Master Bedroom', 'Bedroom 1', 'Bedroom 2', 'Master Bathroom'])
     expect(within(types()).getAllByRole('button').map((b) => b.textContent)).toEqual(['Types'])
 
@@ -197,7 +136,7 @@ describe('App tour', () => {
     // switching type updates the card and the tabs
     fireEvent.click(within(types()).getByRole('button', { name: 'Types' }))
     fireEvent.click(within(types()).getByRole('button', { name: '5 BHK TWIN VILLA' }))
-    expect(screen.getByRole('complementary', { name: /5 BHK Twin Villa floor plan/i })).toHaveTextContent('UNIT AREA 3,950 SQ.FT')
+    expect(screen.getByRole('complementary', { name: /5 BHK Twin Villa floor plan/i })).toHaveTextContent('UNIT AREA 3,950 SQ. FT.')
     expect(document.querySelector('.plan-card__loader')).not.toBeNull() // the plan area is loading
     expect(within(screen.getByRole('navigation', { name: /twin villa rooms/i })).getAllByRole('button')).toHaveLength(11)
 
@@ -208,34 +147,28 @@ describe('App tour', () => {
     expect(within(types()).getAllByRole('button')).toHaveLength(6)
   })
 
-  it('validates the enquiry form, confirms discarding, and honestly reports a demo save', () => {
+  it('opens the 360° view from the right rail', async () => {
     enterTour()
-    fireEvent.click(screen.getByRole('button', { name: 'Guided session' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Enquire now' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Save enquiry' }))
-    expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(4)
-
-    fireEvent.change(screen.getByLabelText(/full name/i), { target: { value: 'Asha Rao' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-    expect(screen.getByRole('dialog', { name: 'Discard enquiry?' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Keep editing' }))
-
-    fireEvent.change(screen.getByLabelText(/^email/i), { target: { value: 'asha@example.com' } })
-    fireEvent.change(screen.getByLabelText(/^phone/i), { target: { value: '+971 50 123 4567' } })
-    fireEvent.change(screen.getByLabelText(/unit type/i), { target: { value: '3bhk' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Save enquiry' }))
-    expect(screen.getByRole('dialog', { name: 'Saved on this device' })).toHaveTextContent(/No message was sent/)
-    expect(JSON.parse(window.localStorage.getItem('greenz.demo.enquiries')!)).toHaveLength(1)
-    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
-    expect(screen.queryByRole('dialog')).toBeNull()
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Project' })).getByRole('button', { name: '360° View' }))
+    expect(await screen.findByRole('region', { name: /^viewer/ })).toBeInTheDocument()
   })
 
-  it('explains that live guided sessions are unavailable instead of pretending to connect', () => {
+  it('has Project Info, Walkthrough, Gallery and 360° View on the right instead of the tour controls', () => {
     enterTour()
-    fireEvent.click(screen.getByRole('button', { name: 'Guided session' }))
-    expect(screen.getByRole('dialog', { name: 'Live guided session' })).toHaveTextContent(/does not include/)
-    fireEvent.keyDown(window, { key: 'Escape' })
-    expect(screen.queryByRole('dialog', { name: 'Live guided session' })).toBeNull()
+    const right = screen.getByRole('navigation', { name: 'Project' })
+    expect(within(right).getAllByRole('button').map((b) => b.textContent)).toEqual(['Project Info', 'Walkthrough', 'Gallery', '360° View'])
+
+    fireEvent.click(menu(/^project info$/i))
+    expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument()
+    fireEvent.click(menu(/^walkthrough$/i))
+    expect(screen.getByTitle('Walkthrough video')).toBeInTheDocument()
+
+    fireEvent.click(menu(/^gallery$/i))
+    expect(screen.getByRole('img', { name: 'Villa Exterior' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Previous image' }))
+    expect(screen.getByRole('img', { name: 'Sports Hub' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Next image' }))
+    expect(screen.getByRole('img', { name: 'Villa Exterior' })).toBeInTheDocument()
   })
 
   it('collapses the menu with Escape', () => {

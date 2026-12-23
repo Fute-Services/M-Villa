@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import type { TimeOfDay } from '../scenes'
 import { FLAT_FILES } from '../data/panoramas'
 import { SegmentedToggle } from '../components/Controls'
-import { WeatherWidget } from '../components/WeatherWidget'
 import './views.css'
 
 interface Props {
@@ -18,19 +17,16 @@ export function HomeView({ timeOfDay, onTimeOfDayChange }: Props) {
   }, [timeOfDay])
 
   return (
-    <>
-      <WeatherWidget />
-      <div className="view-bottom-center">
-        <SegmentedToggle
-          label="Time of day"
-          value={timeOfDay}
-          onChange={onTimeOfDayChange}
-          options={[
-            { value: 'day', label: 'Day View', icon: 'sun' },
-            { value: 'night', label: 'Night View', icon: 'moon' },
-          ]}
-        />
-      </div>
-    </>
+    <div className="view-bottom-center">
+      <SegmentedToggle
+        label="Time of day"
+        value={timeOfDay}
+        onChange={onTimeOfDayChange}
+        options={[
+          { value: 'day', label: 'Day View', icon: 'sun' },
+          { value: 'night', label: 'Night View', icon: 'moon' },
+        ]}
+      />
+    </div>
   )
 }

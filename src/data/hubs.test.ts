@@ -18,6 +18,6 @@ describe('hub views', () => {
     const all = HUB_DETAILS.flatMap((h) => h.items.map((i) => i.panoId))
     const distinct = new Set(all)
     expect(all.length).toBe(19)
-    expect(distinct.size).toBe(18) // Greenz Sanctuary appears under both Green Sanctuary and Family Hub
+    expect(distinct.size).toBe(18) // Green Sanctuary appears under both Green Sanctuary and Family Hub
   })
 })

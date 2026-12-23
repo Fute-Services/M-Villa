@@ -5,6 +5,7 @@
 :root {
   /* Colour */
   --color-text: #ffffff; /* [M] */
+  --color-ink: #153b3e; /* text on the light Hiranandani Sands glass */
   --color-panel: rgba(70, 95, 80, 0.65); /* [E] */
   --color-panel-solid: #3f5a4b; /* [E] */
   --color-btn-fill: rgba(255, 255, 255, 0.12); /* [E] */
@@ -31,9 +32,14 @@
   --space-6: 24px;
   --space-7: 32px;
 
-  /* Side rails (60px wide) and the room panels must leave for them */
+  /* Side rails and the room panels must leave for them */
   --rail-inset: clamp(12px, 2vw, 40px);
-  --rail-space: calc(var(--rail-inset) + 60px + var(--space-4));
+  --rail-width: 58px;
+  --rail-space: calc(var(--rail-inset) + var(--rail-width) + var(--space-4));
+
+  /* Project name in the top-left corner; cards on the left start below it */
+  --logo-height: 64px;
+  --below-logo: calc(var(--logo-height) + var(--space-4) + var(--space-3));
 
   /* Radii */
   --radius-panel: 16px; /* [M] */

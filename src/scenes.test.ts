@@ -9,9 +9,9 @@ describe('tourReducer', () => {
   it('goes to a scene and keeps time of day and menu state', () => {
     const next = tourReducer(
       { scene: 'home', timeOfDay: 'night', menuOpen: true },
-      { type: 'goto', scene: 'street-view' },
+      { type: 'goto', scene: 'brochure' },
     )
-    expect(next).toEqual({ scene: 'street-view', timeOfDay: 'night', menuOpen: true })
+    expect(next).toEqual({ scene: 'brochure', timeOfDay: 'night', menuOpen: true })
   })
 
   it('can collapse the menu while navigating', () => {
@@ -29,7 +29,7 @@ describe('tourReducer', () => {
   it('uses the master plan aerial (day or night) for overlay scenes', () => {
     expect(sceneBackground('home', 'night')).toContain('masterplan-night')
     expect(sceneBackground('location', 'day')).toContain('masterplan-day')
-    expect(sceneBackground('street-view', 'night')).toContain('masterplan-night')
+    expect(sceneBackground('brochure', 'night')).toContain('masterplan-night')
   })
 
   it('has no night variant for amenities and inventory', () => {

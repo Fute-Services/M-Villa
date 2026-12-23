@@ -4,9 +4,12 @@ export const SCENE_IDS = [
   'home',
   'location',
   'amenities',
-  'street-view',
   'inventory',
   'brochure',
+  'project-info',
+  'walkthrough',
+  'gallery',
+  '360',
 ] as const
 
 export type SceneId = (typeof SCENE_IDS)[number]
@@ -44,7 +47,7 @@ export function tourReducer(state: TourState, action: TourAction): TourState {
 
 /**
  * Background image per scene (files in /public/scenes, stitched from the reference tour's panoramas).
- * Location, Street View and the E-Brochure sit over the Home aerial. Only the Home aerial has a night
+ * The other scenes sit over the Home aerial. Only the Home aerial has a night
  * variant; Amenities and Inventory always use their day render.
  */
 export function sceneBackground(scene: SceneId, timeOfDay: TimeOfDay): string {

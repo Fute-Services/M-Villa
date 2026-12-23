@@ -68,6 +68,8 @@
 
 .brochure__page.is-cover {
   grid-column: 1 / -1;
+  width: 50%;
+  margin: 0 auto;
 }
 
 .brochure__flip {
@@ -237,10 +239,8 @@
     bottom: 0;
   }
 
-  /* the logo chip sits in the top-right corner */
   .brochure__close {
-    left: 14px;
-    right: auto;
+    right: 14px;
   }
 
   .brochure__panel,

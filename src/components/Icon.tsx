@@ -1,5 +1,7 @@
 /** Minimal outline icon set (original SVG paths, 24x24 viewBox, stroke based). */
 const PATHS = {
+  info: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 8h.01',
+  gallery: 'M4 5h16v14H4V5zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01',
   home: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',
   pin: 'M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
   lotus: 'M12 20c-4 0-8-3-8-9 3 0 6 1.5 8 4 2-2.5 5-4 8-4 0 6-4 9-8 9zM12 15V6c-1.5 1-2.5 3-2.5 5',
@@ -82,10 +84,12 @@ interface Props {
   name: IconName
   size?: number
   className?: string
+  /** Use the line drawing even when there is an image for this icon (it follows the text colour). */
+  outline?: boolean
 }
 
-export function Icon({ name, size = 22, className }: Props) {
-  if (name in IMAGE_ICONS) {
+export function Icon({ name, size = 22, className, outline }: Props) {
+  if (name in IMAGE_ICONS && !(outline && name in PATHS)) {
     return (
       <img
         className={className}

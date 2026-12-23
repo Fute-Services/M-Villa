@@ -1,0 +1,110 @@
+.project-info,
+.view-360,
+.gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.view-360 .pano--embedded {
+  border-radius: 0;
+}
+
+.project-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ffe9c9;
+  color: var(--color-ink);
+  overflow-y: auto;
+}
+
+.project-info__text {
+  align-self: center;
+  padding: calc(var(--below-logo) + var(--space-4)) var(--space-7) var(--space-6) var(--rail-space);
+  font: 400 14px/1.6 'Instrument Sans', var(--font-ui);
+}
+
+.project-info h1 {
+  margin: 0;
+  font: 400 clamp(26px, 2.8vw, 40px)/1.15 'Marcellus', Georgia, serif;
+  text-transform: uppercase;
+}
+
+.project-info h2 {
+  margin: 4px 0 var(--space-5);
+  font: 400 15px/1.4 'Marcellus', Georgia, serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-info p {
+  max-width: 520px;
+  margin: 0;
+}
+
+.project-info h3 {
+  margin: var(--space-4) 0 2px;
+  font-size: 14px;
+}
+
+.project-info ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.project-info > img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.gallery > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: layer-in 700ms ease both;
+}
+
+.gallery__bar {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  transform: translateX(-50%);
+}
+
+.gallery__bar p {
+  margin: 0;
+  padding: 10px var(--space-6);
+  border-radius: var(--radius-pill);
+  background: rgba(20, 22, 18, 0.72);
+  font: 600 13px var(--font-ui);
+  white-space: nowrap;
+}
+
+.gallery__bar button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fffdf5;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .project-info {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(220px, 1fr);
+  }
+
+  .project-info__text {
+    padding-right: var(--rail-space);
+  }
+}

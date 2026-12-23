@@ -26,7 +26,7 @@ describe('App tour', () => {
 
   it('has a Back link to the Hiranandani Sands main interface', () => {
     enterTour()
-    expect(screen.getByRole('link', { name: 'Back to Interface' })).toHaveAttribute('href', 'https://sands-glass-gallery.vercel.app')
+    expect(screen.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', 'https://sands-glass-gallery.vercel.app')
   })
 
   it('switches between Day and Night view and remembers the choice', () => {

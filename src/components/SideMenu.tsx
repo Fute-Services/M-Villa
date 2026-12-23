@@ -62,9 +62,9 @@ export function SideMenu({ scene, open, onOpenChange, onNavigate }: Props) {
 
       {/* The brochure has its own close button in this corner. */}
       {scene !== 'brochure' && (
-        <a className="main-page-link" href={SANDS_URL} aria-label="Back to Interface">
+        <a className="main-page-link" href={SANDS_URL} aria-label="Back to Home">
           <Icon name="back" size={18} />
-          <span>Back to Interface</span>
+          <span>Back to Home</span>
         </a>
       )}
 

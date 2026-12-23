@@ -9,7 +9,7 @@ export interface MenuItem {
 }
 
 export const MENU_ITEMS: MenuItem[] = [
-  { id: 'home', label: 'Home', icon: 'home', scene: 'home' },
+  { id: 'home', label: 'Arrival', icon: 'home', scene: 'home' },
   { id: 'location', label: 'Location', icon: 'pin', scene: 'location' },
   { id: 'amenities', label: 'Amenities', icon: 'lotus', scene: 'amenities' },
   { id: 'inventory', label: 'Inventory', icon: 'plot', scene: 'inventory' },

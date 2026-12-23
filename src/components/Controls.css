@@ -43,8 +43,35 @@
   -webkit-backdrop-filter: var(--blur-btn);
 }
 
+/* The same cream glass as the side rails; the chosen segment is filled like the current rail icon. */
 .segmented--glass {
-  background: var(--color-panel);
+  border-color: rgba(255, 255, 255, 0.82);
+  background: linear-gradient(145deg, rgba(255, 253, 243, 0.94), rgba(246, 239, 227, 0.88));
+  box-shadow: 0 6px 18px rgba(5, 44, 45, 0.22);
+}
+
+.segmented--glass .segmented__item {
+  color: var(--color-ink);
+  font: 600 13px 'Instrument Sans', var(--font-ui);
+}
+
+.segmented--glass .segmented__item:hover {
+  background: rgba(21, 59, 62, 0.1);
+}
+
+.segmented--glass .segmented__item.is-active {
+  background: var(--color-ink);
+  color: #fffdf5;
+}
+
+/* The icons are white images; darken them on the cream side. */
+.segmented--glass .segmented__item:not(.is-active) img {
+  filter: brightness(0) opacity(0.8);
+}
+
+.segmented__item:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }
 
 .segmented--dark {

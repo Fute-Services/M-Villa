@@ -151,6 +151,17 @@
   }
 }
 
+.book__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12%;
+  color: #5b6664;
+  font: 500 13px 'Instrument Sans', var(--font-ui);
+  text-align: center;
+}
+
 .book__turn {
   position: absolute;
   top: 0;

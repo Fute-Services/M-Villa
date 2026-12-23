@@ -105,3 +105,18 @@
     transition: none;
   }
 }
+
+/* The hub list stays at the bottom left. */
+.amenity-stage ~ .option-list {
+  top: auto;
+  right: auto;
+  bottom: var(--space-6);
+  left: var(--rail-space);
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .amenity-stage ~ .option-list {
+    bottom: var(--space-4);
+  }
+}

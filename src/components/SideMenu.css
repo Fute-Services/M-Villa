@@ -96,7 +96,7 @@
 
 .main-page-link {
   position: fixed;
-  top: var(--space-5);
+  top: 24px;
   right: var(--rail-inset);
   z-index: 21;
   display: flex;
@@ -128,17 +128,33 @@
   gap: var(--space-3);
   height: var(--logo-height);
   color: #fff;
-  /* No box behind the name: a tight dark edge plus a soft glow keeps white readable on day and night scenes. */
   text-shadow:
-    0 0 2px rgba(5, 25, 27, 0.9),
-    0 1px 4px rgba(5, 25, 27, 0.8),
-    0 0 14px rgba(5, 25, 27, 0.75),
-    0 0 28px rgba(5, 25, 27, 0.6);
+    0 1px 3px rgba(5, 25, 27, 0.75),
+    0 0 12px rgba(5, 25, 27, 0.5);
+}
+
+/* No box behind the name: a shade in the top-left corner that melts into the scene, so it reads by day too. */
+.logo-chip::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: min(80vw, 900px);
+  height: 190px;
+  background: linear-gradient(rgba(5, 30, 32, 0.88), rgba(5, 30, 32, 0.62) 40%, rgba(5, 30, 32, 0.2) 75%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 45%, transparent);
+  mask-image: linear-gradient(to right, #000 45%, transparent);
+  pointer-events: none;
 }
 
 .logo-chip.is-on-light {
   color: var(--color-ink);
   text-shadow: none;
+}
+
+.logo-chip.is-on-light::before {
+  display: none;
 }
 
 /* Type and colours match the header of the Hiranandani Sands site. */
@@ -155,10 +171,15 @@
 .project-name small {
   margin-left: 14px;
   padding-left: 14px;
-  border-left: 2px solid currentColor;
-  font-size: 0.75em;
-  line-height: 1.5;
-  letter-spacing: 0.16em;
+  border-left: 1px solid rgba(255, 255, 255, 0.85);
+  color: #fce29f;
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+.is-on-light .project-name small {
+  border-color: currentColor;
+  color: #85601a; /* the pale gold is unreadable on white */
 }
 
 .side-menu__toggle {
@@ -206,11 +227,12 @@
     margin: 4px 0 0;
     padding: 0;
     border: 0;
+    font-size: 0.8em;
+    line-height: 1.2;
   }
 
   /* Only the arrow fits beside the project name. */
   .main-page-link {
-    top: 24px;
     width: 40px;
     padding: 0;
   }

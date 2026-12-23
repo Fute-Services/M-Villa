@@ -19,26 +19,24 @@ interface Props {
   compact?: boolean
   /** With compact: when collapsed, show only the expander (not the selected pill). */
   hideSelectedWhenCollapsed?: boolean
-  /** Visual variant: 'inventory' = raised, equal-width, smaller pills (as in the reference Inventory scene). */
-  variant?: 'inventory'
 }
 
-/** Bottom-left stack of glass pills with a collapsible expander ("Hubs" / "Types"). */
-export function OptionList({ title, items, selectedId, onSelect, header, emptyMessage, compact, hideSelectedWhenCollapsed, variant }: Props) {
+/** Glass panel of numbered rows with a collapsible expander ("Hubs" / "Types"). */
+export function OptionList({ title, items, selectedId, onSelect, header, emptyMessage, compact, hideSelectedWhenCollapsed }: Props) {
   const collapseToSelection = Boolean(compact && selectedId)
   const [expanded, setExpanded] = useState(!collapseToSelection)
   const shown = collapseToSelection && !expanded ? items.filter((i) => i.id === selectedId) : items
   const listVisible = expanded || (collapseToSelection && !hideSelectedWhenCollapsed)
 
   return (
-    <nav className={`option-list${variant ? ` option-list--${variant}` : ''}`} aria-label={title}>
+    <nav className="option-list" aria-label={title}>
       {expanded && header}
       {expanded && items.length === 0 && emptyMessage && <p className="option-list__empty">{emptyMessage}</p>}
       {listVisible &&
         shown.map((item, index) => (
           <PillButton
             key={item.id}
-            style={{ '--pill-i': shown.length - 1 - index } as React.CSSProperties}
+            style={{ '--pill-i': shown.length - 1 - index, '--n': items.indexOf(item) + 1 } as React.CSSProperties}
             icon={item.icon}
             active={item.id === selectedId}
             onClick={() => {

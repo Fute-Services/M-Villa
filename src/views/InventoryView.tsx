@@ -137,7 +137,6 @@ export function InventoryView({ onOpenType, resetSignal = 0 }: Props) {
         onSelect={choose}
         compact
         hideSelectedWhenCollapsed
-        variant="inventory"
       />
     </>
   )

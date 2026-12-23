@@ -424,7 +424,7 @@ body:has(.plan-modal) .room-tabs {
 }
 
 /* Types list: the pills drop in one after another from the Types button, then fold back (reference). */
-.option-list--inventory .pill-button:not(.option-list__expander) {
+.option-list .pill-button:not(.option-list__expander) {
   animation: pill-drop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--pill-i, 0) * 60ms);
 }
@@ -437,7 +437,7 @@ body:has(.plan-modal) .room-tabs {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .option-list--inventory .pill-button:not(.option-list__expander) {
+  .option-list .pill-button:not(.option-list__expander) {
     animation: none;
   }
 }

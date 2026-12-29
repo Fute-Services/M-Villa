@@ -207,6 +207,13 @@
   }
 }
 
+/* Phones held sideways: the rail reaches up to the 360° tour's compass, so it moves beside it. */
+@media (min-width: 769px) and (max-height: 560px) {
+  .logo-chip.is-tour ~ .rail--left {
+    left: 120px;
+  }
+}
+
 /* Narrow screens: the rails stay hidden until the logo chip opens them. */
 @media (max-width: 768px) {
   .logo-chip {

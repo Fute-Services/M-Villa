@@ -39,8 +39,8 @@ export function SideMenu({ scene, open, onOpenChange, onNavigate }: Props) {
   const navButton = (item: MenuItem) => (
     <RailButton key={item.id} icon={item.icon} label={item.label} current={item.scene === scene} onClick={() => onNavigate(item.scene)} />
   )
-  // The brochure fills the space between the rails, so the name would stick out behind it; some pages are light.
-  const nameState = scene === 'brochure' ? ' is-covered' : LIGHT_SCENES.includes(scene) ? ' is-on-light' : ''
+  // The brochure fills the space between the rails and the 360° tour has its compass in this corner; some pages are light.
+  const nameState = scene === 'brochure' || scene === '360' ? ' is-covered' : LIGHT_SCENES.includes(scene) ? ' is-on-light' : ''
 
   return (
     <aside className={`side-menu${open ? ' is-open' : ''}`} aria-label="Main menu">

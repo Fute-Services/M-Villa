@@ -1,11 +1,8 @@
-import { Suspense, lazy, useState } from 'react'
+import { useState } from 'react'
 import { FLAT_FILES, flatFile } from '../data/panoramas'
-import { INVENTORY_PANO_ID } from '../data/inventory'
 import { Icon } from '../components/Icon'
 import './LocationView.css'
 import './InfoViews.css'
-
-const PanoramaViewer = lazy(() => import('./PanoramaViewer'))
 
 const OVERVIEW = [
   { title: 'Nature at Its Core', points: ['3+ km of Coastline', '100+ Acres of Wetlands', '27+ Acres of Reserve Forest'] },
@@ -51,13 +48,18 @@ export function WalkthroughView() {
   )
 }
 
-/** Drag-around 360° view of the villa interior (the same panorama as Inventory). */
+/** The 360° tour used on the Coral Reserve site. */
+const TOUR_360_URL = 'https://futeservices.com/26-27/Hiranadani/Alibaug%20Plots/index.html'
+
 export function View360() {
   return (
     <section className="view-360" aria-label="360° view">
-      <Suspense fallback={null}>
-        <PanoramaViewer embedded panoId={INVENTORY_PANO_ID} />
-      </Suspense>
+      <iframe
+        src={TOUR_360_URL}
+        title="360° tour"
+        allow="fullscreen; accelerometer; gyroscope; magnetometer; xr-spatial-tracking; autoplay"
+        allowFullScreen
+      />
     </section>
   )
 }

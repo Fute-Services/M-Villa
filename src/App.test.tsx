@@ -157,6 +157,9 @@ describe('App tour', () => {
     enterTour()
     fireEvent.click(within(screen.getByRole('navigation', { name: 'Project' })).getByRole('button', { name: '360° View' }))
     expect(screen.getByTitle('360° tour')).toHaveAttribute('src', expect.stringContaining('Alibaug%20Plots'))
+    expect(screen.getByText('Loading 360° Experience')).toBeInTheDocument()
+    fireEvent.load(screen.getByTitle('360° tour'))
+    expect(screen.queryByText('Loading 360° Experience')).toBeNull()
   })
 
   it('has Project Info, Walkthrough, Gallery and 360° View on the right instead of the tour controls', () => {

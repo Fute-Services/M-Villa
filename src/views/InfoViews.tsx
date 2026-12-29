@@ -52,6 +52,7 @@ export function WalkthroughView() {
 const TOUR_360_URL = 'https://futeservices.com/26-27/Hiranadani/Alibaug%20Plots/index.html'
 
 export function View360() {
+  const [loaded, setLoaded] = useState(false)
   return (
     <section className="view-360" aria-label="360° view">
       <iframe
@@ -59,7 +60,13 @@ export function View360() {
         title="360° tour"
         allow="fullscreen; accelerometer; gyroscope; magnetometer; xr-spatial-tracking; autoplay"
         allowFullScreen
+        onLoad={() => setLoaded(true)}
       />
+      {!loaded && (
+        <div className="view-360__loading" role="status">
+          Loading 360° Experience
+        </div>
+      )}
     </section>
   )
 }

@@ -231,6 +231,16 @@
     line-height: 1.2;
   }
 
+  /* The 360° tour draws its compass in this corner: only the menu button stays, to the right of it. */
+  .logo-chip.is-tour {
+    left: 120px;
+  }
+
+  .logo-chip.is-tour .project-name,
+  .logo-chip.is-tour::before {
+    display: none;
+  }
+
   /* Only the arrow fits beside the project name. */
   .main-page-link {
     width: 40px;

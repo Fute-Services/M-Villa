@@ -208,7 +208,7 @@
 }
 
 /* Phones held sideways: the rail reaches up to the 360° tour's compass, so it moves beside it. */
-@media (min-width: 769px) and (max-height: 560px) {
+@media (max-height: 560px) {
   .logo-chip.is-tour ~ .rail--left {
     left: 120px;
   }
@@ -260,5 +260,12 @@
 
   .side-menu:not(.is-open) .rail {
     display: none;
+  }
+}
+
+/* Small phones held sideways: the menu button makes room for the opened rail beside the compass. */
+@media (max-width: 768px) and (max-height: 560px) {
+  .logo-chip.is-tour {
+    left: 190px;
   }
 }

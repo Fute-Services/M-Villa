@@ -269,3 +269,17 @@
     left: 190px;
   }
 }
+
+/* Very short screens: the right rail starts below the Back to Home link and is a little tighter to fit. */
+@media (max-height: 400px) {
+  .rail--right {
+    top: 68px;
+    max-height: calc(100dvh - 72px);
+    transform: none;
+  }
+
+  .rail--right .rail-button {
+    min-height: 0;
+    padding: 2px 0;
+  }
+}
